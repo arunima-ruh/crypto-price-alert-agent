@@ -1,0 +1,16 @@
+{
+  "name": "crypto-price-alert-agent",
+  "enabled": true,
+  "schedule": {
+    "kind": "cron",
+    "expr": "0 9 * * *",
+    "tz": "Asia/Kolkata"
+  },
+  "sessionTarget": "isolated",
+  "wakeMode": "now",
+  "payload": {
+    "kind": "agentTurn",
+    "message": "Run the crypto-price-alert-agent workflow",
+    "timeoutSeconds": 600
+  }
+}

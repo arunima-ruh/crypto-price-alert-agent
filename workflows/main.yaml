@@ -1,0 +1,24 @@
+version: 1
+name: crypto-price-alert-agent
+steps:
+  - id: data-writer
+    type: skill
+    skill: data-writer
+  - id: result-query
+    type: skill
+    skill: result-query
+  - id: github-action
+    type: skill
+    skill: github-action
+  - id: crypto-price-fetcher
+    type: native-tool
+    tool: WebFetch
+    depends_on: [data-writer]
+  - id: crypto-alert-evaluator
+    type: skill
+    skill: crypto-alert-evaluator
+    depends_on: [crypto-price-fetcher]
+  - id: telegram-notifier
+    type: native-tool
+    tool: message
+    depends_on: [crypto-alert-evaluator]

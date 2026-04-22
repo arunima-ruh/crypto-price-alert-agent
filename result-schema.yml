@@ -1,0 +1,117 @@
+version: "1.0"
+agent_id: "crypto-price-alert-agent"
+
+tables:
+  result_price_snapshots:
+    description: "Stores one daily snapshot per tracked asset for comparison across runs"
+    writable: true
+    write_mode: upsert
+    columns:
+      id:
+        type: uuid
+        primary_key: true
+        auto_generate: true
+      run_id:
+        type: uuid
+        required: true
+        description: "Reference to the agent run"
+      snapshot_date:
+        type: string
+        required: true
+        max_length: 10
+        description: "Snapshot date in YYYY-MM-DD"
+      asset_symbol:
+        type: string
+        required: true
+        max_length: 16
+        description: "Asset symbol, such as BTC or ETH"
+      asset_name:
+        type: string
+        required: true
+        max_length: 64
+        description: "Human-readable asset name"
+      price_usd:
+        type: float
+        required: true
+        description: "USD price at the time of the daily check"
+      price_change_pct_24h:
+        type: float
+        required: false
+        description: "CoinGecko 24h percent change when available"
+      source:
+        type: string
+        required: true
+        max_length: 32
+        description: "Price source used for the snapshot"
+      computed_at:
+        type: datetime
+        required: false
+        auto_generate: true
+    conflict_columns:
+      - snapshot_date
+      - asset_symbol
+    indexes:
+      - columns: [snapshot_date, asset_symbol]
+        name: idx_result_price_snapshots_snapshot_date_asset_symbol
+  result_price_alerts:
+    description: "Stores alert decisions and whether a Telegram alert was sent"
+    writable: true
+    write_mode: upsert
+    columns:
+      id:
+        type: uuid
+        primary_key: true
+        auto_generate: true
+      run_id:
+        type: uuid
+        required: true
+        description: "Reference to the agent run"
+      alert_date:
+        type: string
+        required: true
+        max_length: 10
+        description: "Alert date in YYYY-MM-DD"
+      asset_symbol:
+        type: string
+        required: true
+        max_length: 16
+        description: "Asset symbol, such as BTC or ETH"
+      current_price_usd:
+        type: float
+        required: true
+        description: "Current day's price in USD"
+      previous_price_usd:
+        type: float
+        required: true
+        description: "Yesterday's price in USD"
+      percent_move:
+        type: float
+        required: true
+        description: "Percent move versus yesterday"
+      alert_triggered:
+        type: boolean
+        required: true
+        description: "Whether the 5 percent threshold was exceeded"
+      telegram_sent:
+        type: boolean
+        required: true
+        description: "Whether the Telegram notification was sent"
+      message_text:
+        type: text
+        required: false
+        description: "Final alert message text that was sent or would have been sent"
+      source:
+        type: string
+        required: true
+        max_length: 32
+        description: "Price source used for the alert decision"
+      computed_at:
+        type: datetime
+        required: false
+        auto_generate: true
+    conflict_columns:
+      - alert_date
+      - asset_symbol
+    indexes:
+      - columns: [alert_date, asset_symbol]
+        name: idx_result_price_alerts_alert_date_asset_symbol

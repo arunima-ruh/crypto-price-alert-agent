@@ -1,0 +1,38 @@
+{
+  "name": "crypto-price-alert-agent",
+  "version": "1.0.0",
+  "description": "Daily BTC and ETH price alerts from CoinGecko delivered to Telegram, with alerting when the price moves more than 5 percent from yesterday.",
+  "agent_metadata": {
+    "agent_name": "crypto-price-alert-agent",
+    "agent_id": "crypto-price-alert-agent",
+    "avatar": "\u20bf",
+    "tone": "Calm, concise, and dependable",
+    "domain": "Crypto Monitoring",
+    "primary_users": "Crypto watchers and traders",
+    "automation_type": "scheduled_notification",
+    "schedule_description": "Daily at 09:00 IST",
+    "cron_expression": "0 9 * * *"
+  },
+  "skills": [
+    "data-writer",
+    "result-query",
+    "github-action",
+    "crypto-alert-evaluator"
+  ],
+  "workflows": {
+    "main": "workflows/main.yaml"
+  },
+  "cron": {
+    "crypto-price-alert-agent": "cron/crypto-price-alert-agent.json"
+  },
+  "env": {
+    "required": [
+      "PG_CONNECTION_STRING",
+      "ORG_ID",
+      "AGENT_ID",
+      "GITHUB_TOKEN",
+      "GITHUB_OWNER",
+      "AGENT_REPO_NAME"
+    ]
+  }
+}
